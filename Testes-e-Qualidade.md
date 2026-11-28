@@ -6,13 +6,13 @@ Os testes ficam em `functions/test/` e usam **Jest + ts-jest**. Eles rodam contr
 
 | Arquivo | O que cobre |
 |---|---|
-| `api.test.ts` | Todas as rotas da API com Supertest: cadastro, convite repetido, permissões de administrador, bloqueio e exclusão de conta. |
-| `rules.test.ts` | As Security Rules com `@firebase/rules-unit-testing`: o que cada perfil pode e não pode ler e escrever. |
-| `triggers.test.ts` | A contagem de votos com troca de opinião, as presenças, as palavras-chave e os textos de notificação. |
-| `push.test.ts` | O envio em lotes de 500, a remoção de duplicados e autor e a limpeza de tokens inválidos (FCM simulado). |
+| `api.test.ts` | Todas as rotas da API com Supertest: cadastro, convite repetido, permissões de administrador, presidência e transferência, pendência, bloqueio e exclusão de conta. |
+| `rules.test.ts` | As Security Rules com `@firebase/rules-unit-testing`: o que cada perfil pode e não pode ler e escrever, inclusive privacidade dos perfis, pendências, enquetes e voto anônimo. |
+| `triggers.test.ts` | A contagem de votos com troca de opinião, os totais das enquetes, as presenças, as palavras-chave e os textos de notificação. |
+| `push.test.ts` | O envio em lotes de 500, a remoção de duplicados e autor, o envio para um morador só e a limpeza de tokens inválidos (FCM simulado). |
 | `keywords.test.ts` | A normalização de acentos e a geração de prefixos. |
 
-**Resultado atual:** 67 testes e cerca de **97% de cobertura de linhas** no back-end. O mínimo exigido no `jest.config.js` é 75%.
+**Resultado atual:** 94 testes e cerca de **98% de cobertura de linhas** no back-end. O mínimo exigido no `jest.config.js` é 75%.
 
 Para rodar (é preciso ter Java 21 por causa dos emuladores):
 

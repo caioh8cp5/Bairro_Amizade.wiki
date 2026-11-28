@@ -1,4 +1,4 @@
-**App Champs Élysées**
+**Champs Élysées Conecta**
 
 - [[Início|Home]]
 - [[Requisitos]]

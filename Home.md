@@ -1,18 +1,21 @@
-# App Champs Élysées — Associação de Moradores
+# Champs Élysées Conecta — Associação de Moradores
 
 Aplicativo móvel **privado** da Associação de Moradores do Champs Élysées (Bairro Amizade, Jaraguá do Sul/SC). Ele substitui os grupos de WhatsApp na comunicação oficial da associação: só entra quem recebeu um **código de convite** da diretoria.
 
 Trabalho de Conclusão de Curso — Engenharia de Software, Católica SC (2026).
 
+Na Google Play: **Champs Élysées Conecta** (no celular aparece como "CE Conecta"), versão 1.3.0, em teste fechado.
+
 ## Módulos
 
 | Módulo | O que faz |
 |---|---|
-| **Controle de acesso (whitelist)** | Cadastro só com código de convite de uso único; a diretoria pode bloquear moradores. |
+| **Controle de acesso (whitelist)** | Cadastro só com código de convite de uso único; a diretoria pode bloquear moradores. Hierarquia com **presidência**. |
 | **Mural de Comunicados** | Avisos oficiais publicados só pela diretoria, com marcação de urgente e notificação push. |
 | **Agenda de Reuniões** | Próximas reuniões e as já realizadas, confirmação de presença e ata. |
 | **Achados e Perdidos** | Itens com foto, categoria, tipo (perdido/encontrado), busca por texto e status "devolvido". |
-| **Sugestões e Ideias** | Propostas dos moradores com voto único (gostei / não gostei) e status definido pela diretoria. |
+| **Sugestões e Ideias** | Propostas com voto único (gostei / não gostei) e **enquetes** com voto anônimo (uma ou várias respostas). |
+| **Pendências** | A diretoria marca moradores inadimplentes; o morador recebe um aviso particular. |
 
 ## Navegação da Wiki
 

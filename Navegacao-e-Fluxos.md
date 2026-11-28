@@ -27,8 +27,8 @@ flowchart TD
     Agenda -->|diretoria| ReuniaoNova[Nova reunião]
     Achados --> Achado[Detalhe do item]
     Achados --> AchadoNovo[Novo item]
-    Ideias --> Ideia[Sugestão: votos e status]
-    Ideias --> IdeiaNova[Nova sugestão]
+    Ideias --> Ideia[Sugestão ou enquete: votos e status]
+    Ideias --> IdeiaNova[Nova sugestão ou enquete]
     Perfil --> Priv
     Perfil -->|diretoria| Admin[Administração: moradores e convites]
     Admin --> ConviteNovo[Novo convite]
@@ -77,6 +77,22 @@ sequenceDiagram
 3. O gatilho `onVoteWritten` calcula a diferença entre o voto antigo e o novo e atualiza `voteCount` e `downCount` de forma atômica.
 4. Se o morador trocar para 👎 ou retirar o voto, o gatilho faz o ajuste. O app nunca escreve nos contadores.
 5. A diretoria muda o status para **aprovada**, e todos veem a mudança em tempo real.
+
+## Fluxo 4 — Enquete com voto anônimo
+
+1. O morador escolhe **Enquete** em "Nova sugestão ou enquete", escreve a pergunta e de 2 a 10 opções (ao preencher a última, aparece um campo novo) e decide se aceita várias respostas.
+2. As regras validam a enquete: número de opções, tamanho de cada uma e totais começando em zero.
+3. Quem vota grava `suggestions/{id}/votes/{uid}` com `choices` (os índices escolhidos). Só o próprio morador lê esse documento.
+4. O gatilho `onVoteWritten` compara o voto antigo com o novo, numa transação, e atualiza `optionCounts` e o número de votantes.
+5. Todos veem só os totais e as porcentagens. O autor ou a diretoria encerram a enquete, e aí ninguém mais vota.
+
+## Fluxo 5 — Pendência (inadimplência)
+
+1. Na Administração, a diretoria toca em **Marcar como inadimplente**.
+2. A API grava `billing/{uid}`, que só o morador e a diretoria leem.
+3. O gatilho `onBillingWritten` envia uma notificação **só para esse morador**.
+4. O app mostra um aviso fixo nos Avisos e no Perfil.
+5. Ao marcar como adimplente, o registro é apagado, o aviso some e o morador recebe "Pendência regularizada".
 
 ## Fluxo extra — Comunicado com notificação push
 

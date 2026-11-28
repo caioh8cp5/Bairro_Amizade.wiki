@@ -14,6 +14,10 @@
 - Posso copiar só o código ou compartilhar a mensagem pronta.
 - Posso apagar um convite que ainda não foi usado.
 
+**HU17 — Presidência.** Como presidente da associação, quero ser o único a promover ou remover administradores, para que um admin não tire o acesso de outro.
+- Admins comuns cuidam só dos moradores.
+- Ninguém altera a presidência; ela só muda quando a própria presidência transfere o cargo.
+
 **HU03 — Bloquear morador.** Como diretoria, quero bloquear quem se mudou do bairro, para que ele perca o acesso imediatamente.
 - A sessão do bloqueado é derrubada e ele não consegue ler nenhum dado.
 
@@ -49,9 +53,22 @@
 **HU12 — Votar.** Como morador, quero dizer se gostei ou não de uma sugestão, uma única vez, podendo mudar de opinião.
 - Votar de novo no mesmo botão retira o voto.
 
+**HU16 — Criar enquete.** Como morador, quero fazer uma pergunta com opções (ex.: "Qual o melhor dia para o mutirão?"), para decidir algo com os vizinhos.
+- De 2 a 10 opções; posso permitir várias respostas.
+- O voto é anônimo: todos veem só os totais e porcentagens.
+- Como autor, posso encerrar e reabrir a enquete.
+
 **HU13 — Responder sugestão.** Como diretoria, quero mudar o status da sugestão (em análise, aprovada, recusada) para dar retorno aos moradores.
 
+## Pendências
+
+**HU18 — Marcar pendência.** Como diretoria, quero marcar um morador como inadimplente, para que ele seja avisado de forma discreta.
+- O morador recebe uma notificação só para ele e vê um aviso fixo no app até regularizar.
+- Só o morador e a diretoria sabem da pendência; ao regularizar, o registro é apagado.
+
 ## Conta e privacidade
+
+**HU19 — Ver a senha.** Como morador, quero mostrar a senha enquanto digito, para não errar no login e no cadastro.
 
 **HU14 — Editar perfil.** Como morador, quero corrigir meu nome, endereço e telefone.
 
@@ -71,12 +88,15 @@ flowchart LR
     M --- UC2[Ler comunicados]
     M --- UC3[Confirmar presença em reunião]
     M --- UC4[Cadastrar e buscar achados e perdidos]
-    M --- UC5[Enviar e votar em sugestões]
+    M --- UC5[Enviar e votar em sugestões e enquetes]
     M --- UC6[Editar perfil / excluir conta]
     D --- UC7[Gerar convites]
     D --- UC8[Bloquear moradores]
     D --- UC9[Publicar comunicado]
     D --- UC10[Agendar reunião e registrar ata]
     D --- UC11[Mudar status de sugestões]
+    D --- UC12[Marcar pendência de morador]
+    P([Presidência]) --- UC13[Promover/remover admins e transferir o cargo]
+    P -. também é .-> D
     D -. também é .-> M
 ```

@@ -11,6 +11,7 @@ erDiagram
     meetings ||--o{ rsvps : "tem presenças"
     suggestions ||--o{ votes : "tem votos"
     invites |o--o| residents : "usado por"
+    residents ||--o| billing : "pendência"
 
     residents {
         string uid PK
@@ -20,6 +21,7 @@ erDiagram
         string phone
         string role "resident | admin"
         bool active
+        bool president
         string pushToken
         string termsVersion
         timestamp termsAcceptedAt
@@ -67,18 +69,29 @@ erDiagram
         string authorId
         timestamp createdAt
     }
+    billing {
+        string uid PK
+        bool delinquent
+        timestamp since
+        string updatedBy
+    }
     suggestions {
+        string type "sugestao | enquete"
         string title
         string description
-        string status "aberta | em_analise | aprovada | recusada"
-        number voteCount "gostei"
+        string status "aberta | em_analise | aprovada | recusada | encerrada"
+        number voteCount "gostei ou votantes"
         number downCount "não gostei"
+        array options "enquete"
+        bool multiple "enquete"
+        array optionCounts "enquete"
         string authorId
         timestamp createdAt
     }
     votes {
         string uid PK
-        number value "1 ou -1"
+        number value "sugestão: 1 ou -1"
+        array choices "enquete: índices"
         timestamp createdAt
     }
 ```
@@ -87,12 +100,13 @@ erDiagram
 
 | Coleção | Quem escreve | Observações |
 |---|---|---|
-| `residents/{uid}` | API (criação/papel/ativo) e o próprio morador (nome, endereço, telefone, pushToken) | É a **whitelist**: sem documento ativo, nada é liberado. |
+| `residents/{uid}` | API (criação, papel, ativo, presidência) e o próprio morador (nome, endereço, telefone, pushToken) | É a **whitelist**: sem documento ativo, nada é liberado. Lido só pelo próprio morador e pela diretoria. |
+| `billing/{uid}` | Somente a API | Pendência (inadimplência). Lido só pelo próprio morador e pela diretoria; apagado ao regularizar. |
 | `invites/{código}` | Somente a API | Fechada para o app. O código usa um alfabeto sem caracteres ambíguos (sem 0/O, 1/I/L). |
 | `announcements` | Diretoria | Gera notificação push. |
 | `meetings` e `meetings/{id}/rsvps/{uid}` | Diretoria (reunião) e cada morador (a própria presença) | `goingCount` é mantido pelo servidor. |
 | `lostFound` | Qualquer morador | `keywords` é preenchido pelo servidor; só o autor ou a diretoria mudam o status. |
-| `suggestions` e `suggestions/{id}/votes/{uid}` | Morador (sugestão e o próprio voto); diretoria (status) | `voteCount`/`downCount` são mantidos pelo servidor. |
+| `suggestions` e `suggestions/{id}/votes/{uid}` | Morador (sugestão/enquete e o próprio voto); diretoria (status); autor da enquete (encerrar) | Totais mantidos pelo servidor. Cada voto só é lido pelo próprio morador (voto anônimo). |
 
 **Categorias de achados e perdidos:** chaves, documentos, animais, eletrônicos e outros.
 

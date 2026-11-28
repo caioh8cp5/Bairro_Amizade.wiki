@@ -16,7 +16,10 @@
 | RF10 | A diretoria altera o status das sugestões (aberta, em análise, aprovada, recusada). | `ideia/[id].tsx` |
 | RF11 | Os moradores recebem notificação push de novos comunicados e reuniões. | `functions/src/push.ts`, `lib/notifications.ts` |
 | RF12 | O morador edita seus dados e pode excluir a própria conta (LGPD). | `(tabs)/perfil.tsx`, `DELETE /me` |
-| RF13 | O morador recupera a senha por e-mail. | `login.tsx` (Firebase Authentication) |
+| RF13 | O morador recupera a senha por e-mail e pode mostrar/ocultar a senha ao digitar. | `login.tsx`, `ui/components.tsx` (Field) |
+| RF14 | O morador cria enquetes com 2 a 10 opções, de resposta única ou múltipla; o voto é anônimo e o autor ou a diretoria encerram a enquete. | `ideia-nova.tsx`, `ui/poll.tsx`, gatilho `onVoteWritten` |
+| RF15 | A diretoria marca e retira a pendência (inadimplência) de um morador, que recebe uma notificação particular e vê um aviso no app. | `admin/index.tsx`, `ui/pending-notice.tsx`, `PATCH /residents/:uid`, gatilho `onBillingWritten` |
+| RF16 | Só a presidência promove ou remove administradores, bloqueia administradores e gera convites de administrador; a presidência só muda por transferência. | `api.ts` (`ensurePresident`, `POST /residents/:uid/president`), `admin/index.tsx` |
 
 ## Requisitos não funcionais
 
@@ -26,7 +29,7 @@
 | RNF02 | Desempenho: respostas em menos de 2 segundos. | Firestore em tempo real na região São Paulo (`southamerica-east1`), consultas indexadas e paginadas |
 | RNF03 | Acessibilidade para todas as idades. | Fonte base de 18 pt, alto contraste, botões grandes, rótulos de acessibilidade (`ui/theme.ts`, `ui/components.tsx`) |
 | RNF04 | Privacidade e LGPD. | Termo de consentimento no cadastro, política de privacidade pública, exclusão de conta com anonimização |
-| RNF05 | Integridade dos dados: votos e presenças não podem ser fraudados pelo app. | Um documento por morador (id = uid) e contadores mantidos só por Cloud Functions |
-| RNF06 | Qualidade: cobertura de testes do back-end ≥ 75%. | Jest + emuladores, verificado no CI (≈ 97%) |
+| RNF05 | Integridade dos dados: votos e presenças não podem ser fraudados pelo app; votos são anônimos. | Um documento por morador (id = uid), legível só por ele, e contadores mantidos só por Cloud Functions |
+| RNF06 | Qualidade: cobertura de testes do back-end ≥ 75%. | Jest + emuladores, verificado no CI (≈ 98%) |
 | RNF07 | Observabilidade: falhas em produção precisam ser registradas. | Firebase Crashlytics e Analytics |
 | RNF08 | Disponibilidade: o sistema funciona sem o computador do desenvolvedor. | APK instalável + serviços gerenciados do Firebase |

@@ -2,9 +2,10 @@
 
 ## Instalar o app (Android)
 
-1. Baixe o APK pelo link ou QR code divulgado pela associação. Builds: https://expo.dev/accounts/h8cp5/projects/champs-elysees-moradores/builds
-2. Abra o arquivo e permita a instalação de "fontes desconhecidas", se o Android pedir.
-3. Abra o app, toque em **Primeiro acesso com convite** e use o código recebido da diretoria.
+1. Pela **Google Play**: o app **Champs Élysées Conecta** está em teste fechado. Entre no grupo de testadores da associação e abra https://play.google.com/apps/testing/br.com.champselysees.moradores no celular.
+2. Abra o app ("CE Conecta"), toque em **Primeiro acesso com convite** e use o código recebido da diretoria.
+
+Builds anteriores (APK): https://expo.dev/accounts/h8cp5/projects/champs-elysees-moradores/builds
 
 ## Rodar o projeto na própria máquina
 

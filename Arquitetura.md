@@ -87,8 +87,8 @@ flowchart LR
 | Arquivo | Responsabilidade |
 |---|---|
 | `api.ts` | API Express: cadastro com convite, convites, gestão de moradores, claims, exclusão de conta. |
-| `triggers.ts` | Regras de negócio dos gatilhos: contagem de votos e presenças, palavras-chave e textos das notificações. |
-| `push.ts` | Envio de notificações pelo FCM em lotes e limpeza de tokens inválidos. |
+| `triggers.ts` | Regras de negócio dos gatilhos: votos (sugestões e enquetes), presenças, palavras-chave e textos das notificações (inclusive o aviso particular de pendência). |
+| `push.ts` | Envio de notificações pelo FCM: para todos (em lotes) ou para um morador só, com limpeza de tokens inválidos. |
 | `keywords.ts` | Normalização de texto e geração dos termos da busca. |
 | `index.ts` | Apenas liga as funções aos eventos e define a região (`southamerica-east1`). |
 
@@ -101,6 +101,9 @@ flowchart LR
 | **Gatilhos para contadores** | Se o app somasse os votos, um cliente modificado poderia fraudar. No servidor, o placar é sempre consistente. |
 | **Custom claims (`resident`, `admin`)** | As regras do Storage não leem o Firestore sem custo extra; a claim no token resolve a autorização das fotos. |
 | **Palavras-chave geradas no servidor** | O Firestore não tem busca textual; prefixos normalizados permitem buscar com `array-contains` usando índices. |
+| **Voto anônimo** | O voto de cada morador só é legível por ele; o servidor soma os totais. Assim nem um app modificado descobre em quem cada um votou. |
+| **Pendência em coleção separada** | `billing/{uid}` tem regras próprias (só o morador e a diretoria); o perfil continua sem dado financeiro e o registro some ao regularizar (minimização de dados, LGPD). |
+| **Presidência** | Evita que um admin remova outro: uma única conta (a mais antiga, na migração) controla os administradores e só sai do cargo transferindo-o. |
 | **Expo + EAS Build** | Um único código TypeScript; o APK/AAB é gerado na nuvem, sem Android Studio. |
 
 ## Por que não é "só um CRUD"
@@ -108,8 +111,8 @@ flowchart LR
 O app é a interface; **as regras de negócio estão no servidor**. Nada que importa (acesso, votos, presença, busca) depende de o cliente ser honesto:
 
 - **Convite de uso único em transação.** Dois cadastros simultâneos com o mesmo código não passam.
-- **Autorização em camadas.** Security Rules no banco, claims no Storage e verificação de token na API. Um morador bloqueado perde o acesso imediatamente.
-- **Contadores derivados.** Voto único com troca de opinião e contagem de presença mantidos por gatilhos.
+- **Autorização em camadas.** Security Rules no banco, claims no Storage e verificação de token na API. Um morador bloqueado perde o acesso imediatamente, e a hierarquia da diretoria (presidência) é aplicada no servidor.
+- **Contadores derivados.** Voto único com troca de opinião, enquetes com voto anônimo somado em transação e contagem de presença mantidos por gatilhos.
 - **Busca indexada.** As palavras-chave são geradas no servidor, combinadas com filtros e paginação.
 - **Notificações.** Envio em lote, sem duplicar aparelhos, com autolimpeza.
 - **LGPD.** A exclusão de conta apaga os dados em cascata e anonimiza o que é coletivo.
@@ -119,7 +122,8 @@ O app é a interface; **as regras de negócio estão no servidor**. Nada que imp
 
 - **Firestore** (`firestore.rules`): todo acesso exige um `residents/{uid}` com `active == true`.
   - Cada coleção valida os campos permitidos, os tamanhos e os valores.
-  - O morador só altera nome, endereço, telefone e token de push.
+  - O morador só lê o próprio perfil (endereço, e-mail e telefone ficam visíveis só para a diretoria) e só altera nome, endereço, telefone e token de push.
+  - Votos e pendências (`billing`) são lidos só pelo próprio morador; a pendência também pela diretoria.
   - `invites` é inacessível para o app.
 - **Storage** (`storage.rules`): só aceita imagens de até 5 MB, gravadas na pasta do próprio usuário, por quem tem a claim `resident`.
 - **API**: verifica o token de ID do Firebase em cada rota protegida. As rotas de administração exigem `role == admin`. Ao bloquear um morador, a API desativa o login e revoga os tokens.
